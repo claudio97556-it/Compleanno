@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1° Compleanno di Agnese — 22/12/2025</title>
+<style>
+  :root{--lilla:#c8a2c8;--lilla-scuro:#a270a2;--bianco:#ffffff;--nero:#222;}
+  body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(180deg,#fff 0%,#faf5fb 100%);color:var(--nero);overflow-x:hidden;}
+  #confetti-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .wrap{position:relative;z-index:1;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}
+  .card{max-width:880px;width:100%;background:#fff;border-radius:24px;padding:32px;box-shadow:0 10px 40px rgba(162,112,162,.25);border:2px solid #efd9f1}
+  h1{margin:0 0 10px;font-size:42px;color:var(--lilla-scuro)}
+  .subtitle{color:#5a3b5a}
+  .pill{display:inline-block;background:var(--lilla);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;margin:12px auto}
+  .box{background:#faf5fb;border:1px solid #efd9f1;border-radius:16px;padding:16px;margin-top:20px}
+  .box h3{margin:0 0 8px;color:#6a3a6a}
+  .gift-note{margin-top:12px;font-size:15px;color:#4a2c4a;background:#fff;border-left:4px solid var(--lilla);padding:12px;border-radius:8px}
+  .countdown{margin:20px 0;text-align:center;font-size:24px;font-weight:700;color:var(--lilla-scuro)}
+  .audio-wrap{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #efd9f1;border-radius:999px;padding:8px 12px;width:fit-content;margin:12px auto}
+  .audio-wrap button{border:none;background:var(--lilla);color:#fff;border-radius:50%;width:42px;height:42px;cursor:pointer;font-weight:900}
+  .tiny{font-size:12px;color:#7a5b7a;text-align:center;margin-top:6px}
+  .btn{display:inline-block;background:var(--lilla);color:#fff;font-weight:600;padding:10px 16px;border-radius:999px;text-decoration:none;transition:all .2s}
+  .btn:hover{background:#a270a2}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="wrap">
+  <main class="card">
+    <header style="text-align:center">
+      <h1>Agnese compie 1 anno!</h1>
+      <p class="subtitle">Ti aspettiamo per festeggiare insieme <strong>lunedì 22 dicembre 2025</strong>.</p>
+      <div class="pill">🎈 22/12/2025 • ore 21:00</div>
+      <div class="countdown" id="countdown">⏳ Caricamento...</div>
+      <div class="audio-wrap">
+        <button id="playBtn">►</button><span id="status">Musica: pausa</span>
+        <audio id="music" preload="auto">
+          <source src="happy_birthday.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+      <div class="tiny">Musica: pubblico dominio (PD).</div>
+    </header>
+
+    <section class="box">
+      <h3>Dettagli festa</h3>
+      <p><strong>Dove:</strong> Chiesa di Maria Ssnta Madre della Chiesa, 91025 Ciancio, Marsala TP</p>
+      <p><strong>Quando:</strong> Lunedì 22 dicembre 2025 — ore 21:00</p>
+    </section>
+
+    <section class="box">
+      <h3>Dress code & Note</h3>
+      <p>Porta con te il tuo sorriso 🥳 Se vuoi, un piccolo tocco lilla!</p>
+      <p class="gift-note">💌 Si accettano Bonifici o soldi contanti, IBAN: <strong>IT85 O036 6901 6000 0223 7474 162</strong></p>
+    </section>
+
+    <section class="box" id="rsvp-online">
+      <h3>Conferma la tua presenza</h3>
+      <p>Clicca per confermare se verrai o meno:</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn" href="LINK_GOOGLE_FORM_PARTECIPO" target="_blank">Partecipo ✅</a>
+        <a class="btn" href="LINK_GOOGLE_FORM_ASSENZA" target="_blank">Non posso ❌</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const countdownEl=document.getElementById("countdown");
+  const target=new Date("2025-12-22T21:00:00").getTime();
+  function updateCountdown(){
+    const now=new Date().getTime();
+    const diff=target-now;
+    if(diff<=0){countdownEl.textContent="🎉 È il momento della festa!";return;}
+    const d=Math.floor(diff/(1000*60*60*24));
+    const h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const m=Math.floor((diff%(1000*60*60))/(1000*60));
+    const s=Math.floor((diff%(1000*60))/1000);
+    countdownEl.textContent=`Mancano ${d}g ${h}h ${m}m ${s}s`;
+  }
+  setInterval(updateCountdown,1000);updateCountdown();
+
+  const playBtn=document.getElementById("playBtn");
+  const music=document.getElementById("music");
+  const statusSpan=document.getElementById("status");
+  let isPlaying=false;
+  function updateStatus(){statusSpan.textContent="Musica: "+(isPlaying?"in riproduzione":"pausa");playBtn.textContent=isPlaying?"❚❚":"►";}
+  playBtn.addEventListener("click",async()=>{if(!isPlaying){await music.play();isPlaying=true;}else{music.pause();isPlaying=false;}updateStatus();});
+  music.addEventListener("ended",()=>{isPlaying=false;updateStatus();});
+
+  const canvas=document.getElementById("confetti-canvas"),ctx=canvas.getContext("2d");
+  let W,H,confetti=[];
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+  window.addEventListener("resize",resize);resize();
+  function Confetto(){this.x=Math.random()*W;this.y=Math.random()*H;this.r=Math.random()*6+4;this.c=["#c8a2c8","#a270a2","#e7d0ea","#ffffff"][Math.floor(Math.random()*4)];this.vx=Math.random()*2-1;this.vy=Math.random()*3+1;}
+  for(let i=0;i<150;i++)confetti.push(new Confetto());
+  function draw(){ctx.clearRect(0,0,W,H);confetti.forEach(c=>{ctx.beginPath();ctx.arc(c.x,c.y,c.r,0,2*Math.PI);ctx.fillStyle=c.c;ctx.fill();c.x+=c.vx;c.y+=c.vy;if(c.y>H){c.y=0;c.x=Math.random()*W;}});requestAnimationFrame(draw);}
+  draw();
+</script>
+</body>
+</html>
